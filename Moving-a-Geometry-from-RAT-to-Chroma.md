@@ -123,3 +123,36 @@ Like the sensitive volume definitions above, these functions are used to define 
 wireplanevolumes(self) returns a list of physical volumes that might contain a wireplane surface.
 
 setaswireplane(self, name, solid) is doing something a little more complicated.  The function provides a chroma solid object and the name of the wireplane surface to tag.  What the loop is doing is looking through each of the triangles in the chroma solid and finding the exact triangle.  This is awful, I know, but a more permanent solution has not been implemented.
+
+### surfacesdict(self):
+
+Chroma expects that this function will return a dictionary whose key is the name of a surface and whose value is a chroma Surface object. *Note: this step is also a hack. In principle, the collada parser should read this information in and make a Surface Object for us.  But the material definitions for RAT is weird.  So to fix this we will have to write a translator.*
+
+If you go into the collada file, you will find an xml node labeled <library_materials>.  For example:
+
+    <material id="scintillator0x28a2360">
+
+Which is the name of the scintillator material defined in our example (with the memory address appended at the end).
+
+In our example, we have the following implementation:
+
+    def surfacesdict(self):
+        # Steel/Scintillator                                                                                                                                                                                                                                       
+        steel_surface = Surface("steel_surface")
+        steel_surface.set('reflect_diffuse', 0.25)
+	steel_surface.set('reflect_specular',0.0)
+        steel_surface.set('detect',0.0)
+        steel_surface.set('absorb',0.75)
+        steel_surface.set('reemit',0.0)
+        steel_surface.transmissive = 0
+        # Black surface                                                                                                                                                                                                                                            
+        black_surface = Surface("black_surface")
+        black_surface.set('reflect_diffuse',  0.0 )
+        black_surface.set('reflect_specular', 0.0 )
+        black_surface.set('absorb', 1.0 )
+        black_surface.set('detect', 0.0)
+        black_surface.set('reemit', 0.0)
+        black_surface.transmissive = 0
+        boundary_surfaces = { ("steel_surface", "scintillator"):steel_surface,
+                              ("air","steel_surface"):black_surface }
+        return boundary_surfaces
