@@ -164,3 +164,20 @@ Currently it seems that material definitions are imported into Chroma via the co
 
 ## Running it
 
+
+## HACK ALERT
+
+You might see this.
+
+    Traceback (most recent call last):
+       File "run_example.py", line 52, in <module>
+          det = prestonbox()
+       File "/home/nudot/chroma_uboone/prestonbox/prestonbox.py", line 17, in __init__
+          super(prestonbox,self).__init__( "prestonbox", "prestonsBox.dae" )
+       File "/home/nudot/chroma_uboone/chroma_env/local/lib/python2.7/site-packages/Chroma-0.5-py2.7-linux x86_64.egg/chroma/importgeo/uservg4daegeo.py", line 26, in __init__
+       DAENode.parse( daefile, sens_mats=[] )
+       File "/home/nudot/chroma_uboone/chroma_env/local/lib/python2.7/site-packages/Chroma-0.5-py2.7-linux-x86_64.egg/chroma/g4daenode/g4daenode.py", line 285, in parse
+       cls.parse_extra_surface( dae )
+       File "/home/nudot/chroma_uboone/chroma_env/local/lib/python2.7/site-packages/Chroma-0.5-py2.7-linux-x86_64.egg/chroma/g4daenode/g4daenode.py", line 305, in parse_extra_surface
+       assert extra is not None
+    AssertionError
