@@ -7,7 +7,7 @@ Summary of Steps
 * Create a ChromaGeometry wrapper class
 
 
-## G4DAE
+## Use G4DAE to make a COLLADA file
 
 First, your copy of Geant4 must be built with the G4DAE package. It is a 3rd-party package written by Simon C. Blyth.  (The version on nudot has it.)
 
@@ -20,7 +20,7 @@ To export the geometry, start up RAT and load your geometry. For e.g.
 
 Here type:
 
-    /dae/write [name of output file].dae
+    Idle> /dae/write [name of output file].dae
     
 You should get two files: [output].dae and [output].dae.txt.  The first is the collada file.
 
