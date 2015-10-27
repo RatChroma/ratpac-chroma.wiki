@@ -58,4 +58,5 @@ As the user, you must define these functions in order to get the geometry to beh
 
 ### A side note:
 
-Ideally, all this should be in the collada file.  The reason it isn't is due to a design flaw in hacking RAT to use a GDML file to define it's geometry.
+Ideally, all this should be in the collada file.  The reason it isn't is due to a design flaw in hacking RAT to use a GDML file to define it's geometry. Work can be put into RAT/G4DAE to collada file to store this information as designed.
+
