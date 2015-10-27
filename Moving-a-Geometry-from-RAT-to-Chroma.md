@@ -84,4 +84,42 @@ One example of a match to the physical volume is
 
     <node id="tube10x28a1070">
 
+### channeldict(self)
 
+This method is expected to return a dictionary connecting the name of physical volumes to their channel numbers.  Here we wish to define a channel number, CH, for each 'tubeX' where CH=X-1.  Channel numbers are important because what Chroma returns is the photon hit times for each channel.
+
+One could make a dictionary explicitly and then return it, but in this example, we generate the dictionary algorithmically.
+
+    def channeldict(self):
+        channelmap = {}
+        for pmtid in xrange(0,8):
+            channelmap["tube%d"%(pmtid+1) ] = pmtid
+        return channelmap
+
+###  wireplanevolumes(self) and setaswireplane(self,name,solid)
+
+Like the sensitive volume definitions above, these functions are used to define which surfaces are to act as "wireplanes". This means that the probability of transmission depends on the photon's incident angle.  If not transmitted, the photon is absorbed. This is a very crude approximation obviously.  For instance, it assumes axial symmetry.  Our simple example doesn't have any wire planes yet, so I leave an example for MicroBooNE:
+
+    def wireplanevolumes(self):
+        """Returns list of volumes with wire planes"""
+        return ['volTPCPlane_PV']
+
+    def setaswireplane(self,name,solid):
+        """Gives a chroma Solid. User can set any of the traingles surface to a wireplane. Return True if did. Return False is did not."""
+        if "volTPCPlane_PV" in name:
+            for n,triangle in enumerate(solid.mesh.triangles):
+                nxplane = 0
+                for ivert in triangle:
+                    if solid.mesh.vertices[ivert,0]==-1281.0:
+                        nxplane += 1
+                if nxplane==3:
+                    print [ solid.mesh.vertices[x] for x in triangle ]
+                    solid.surface[ n ] = uboone_wireplane
+                    solid.unique_surfaces = np.unique( solid.surface )
+            return True
+        return False
+
+
+wireplanevolumes(self) returns a list of physical volumes that might contain a wireplane surface.
+
+setaswireplane(self, name, solid) is doing something a little more complicated.  The function provides a chroma solid object and the name of the wireplane surface to tag.  What the loop is doing is looking through each of the triangles in the chroma solid and finding the exact triangle.  This is awful, I know, but a more permanent solution has not been implemented.
