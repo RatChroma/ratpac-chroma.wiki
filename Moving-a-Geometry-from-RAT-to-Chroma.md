@@ -156,3 +156,11 @@ In our example, we have the following implementation:
         boundary_surfaces = { ("steel_surface", "scintillator"):steel_surface,
                               ("air","steel_surface"):black_surface }
         return boundary_surfaces
+
+
+## What about Materials?
+
+Currently it seems that material definitions are imported into Chroma via the collada file correctly.
+
+## Running it
+
