@@ -33,12 +33,12 @@ Move example.dae to a new folder inside of your chroma installation.  Here I've 
 
 Create the following python module, here named example.py
 
-   import os,sys
-   from chroma.importgeo import UserVG4DEAGeo, load_hist_data
-   from chroma.geometry import Surface
-   import numpy as np
+    import os,sys
+    from chroma.importgeo import UserVG4DEAGeo, load_hist_data
+    from chroma.geometry import Surface
+    import numpy as np
 
-   class example( UserVG4DEAGeo ):
+    class example( UserVG4DEAGeo ):
        def __init__(self):
          super(uboone,self).__init__( "examplegeo", "example.dae" )
        def surfacesdict(self):
