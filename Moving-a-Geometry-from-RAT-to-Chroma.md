@@ -56,7 +56,32 @@ Create the following python module, here named example.py
 
 As the user, you must define these functions in order to get the geometry to behave properly.  
 
-#### A side note:
+##### A side note:
 
 Ideally, all this should be in the collada file.  The reason it isn't is due to a design flaw in hacking RAT to use a GDML file to define it's geometry. Work can be put into RAT/G4DAE to collada file to store this information as designed.
+
+### Filling in the functions
+
+#### sensitivePhysicalVolumes(self) and sensitiveLogicalVolumes(self)
+
+This function should return a list of strings which the code will use to define those volumes that are sensitive.
+
+For our example, we have defined several disk "PMTs".  There are multiple physical volumes which all use a logical volume with the name "volTube".  Each physical volume is labeled "tube1", "tube2", "tube3" and so forth. Note that in a GDML definition, the name of the physical volume can be defined by using the 'name' attribute.
+
+Therefore, the two functions should be implemented as such:
+
+    def  sensitiveLogicalVolumes(self):
+        return ["volTube"]
+
+    def sensitivePhysicalVolumes(self):
+        return ["tube"]
+
+Note that the way chroma will search for the volumes is to look for the presence of the string "volTube" and "tube" in the names of the volumes.  Make sure that the string is unique enough to only identify the logical and physical volumes you want.  In our example, one collada file object that matches the logical volume is:
+
+    <node id="volTube0x28a0db0">
+
+One example of a match to the physical volume is
+
+    <node id="tube10x28a1070">
+
 
