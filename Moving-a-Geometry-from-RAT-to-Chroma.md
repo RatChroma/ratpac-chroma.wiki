@@ -137,7 +137,7 @@ Which is the name of the scintillator material defined in our example (with the 
 In our example, we have the following implementation:
 
     def surfacesdict(self):
-        # Steel/Scintillator                                                                                                                                                                                                                                       
+        # Steel/Scintillator
         steel_surface = Surface("steel_surface")
         steel_surface.set('reflect_diffuse', 0.25)
 	steel_surface.set('reflect_specular',0.0)
@@ -145,7 +145,7 @@ In our example, we have the following implementation:
         steel_surface.set('absorb',0.75)
         steel_surface.set('reemit',0.0)
         steel_surface.transmissive = 0
-        # Black surface                                                                                                                                                                                                                                            
+        # Black surface
         black_surface = Surface("black_surface")
         black_surface.set('reflect_diffuse',  0.0 )
         black_surface.set('reflect_specular', 0.0 )
